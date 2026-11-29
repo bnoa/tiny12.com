@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny 12 — 3D-printable dollhouse furniture</title>
+<meta name="description" content="Tiny 12 is a small design studio making 3D-printable dollhouse furniture after real designs, in 1:12, 1:24 and 1:48.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8E5DD; --graphite:#1C1B19; --chartreuse:#D4FF00; --white:#FAF9F5; --grey:#5C5850;
+  --line:rgba(28,27,25,.18);
+  --sans:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--graphite);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(232,229,221,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.logo .dot{color:var(--graphite);position:relative}
+.logo .dot::after{content:"";position:absolute;left:1px;bottom:5px;width:6px;height:6px;background:var(--chartreuse)}
+.logo .dot{color:transparent}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;font-size:14px;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{padding:56px 0 0}
+.hero h1{font-size:clamp(40px,7vw,96px);line-height:.95;font-weight:800;letter-spacing:-.035em;max-width:11ch}
+.hero-row{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.hero p.lede{max-width:44ch;font-size:19px;color:var(--grey);margin-top:20px}
+.scales{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:13px;border:1px solid var(--graphite);padding:6px 12px}
+.hero-img{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);aspect-ratio:16/8;overflow:hidden;background:#ddd}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.caption{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* sections */
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.025em;font-weight:700}
+
+/* models */
+.models{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column}
+.card img{aspect-ratio:1;object-fit:cover;width:100%}
+.card .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:24px;letter-spacing:-.02em;font-weight:700}
+.card .spec{display:flex;gap:16px;flex-wrap:wrap}
+.card p{color:var(--grey);font-size:15px}
+.tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);padding:3px 8px;align-self:flex-start}
+.tag.free{border-color:var(--graphite)}
+.get{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.btn{font-size:13px;font-weight:500;text-decoration:none;border:1px solid var(--graphite);padding:8px 12px;background:transparent;transition:background .15s,color .15s}
+.btn:hover{background:var(--graphite);color:var(--white)}
+.btn.soon{border-style:dashed;color:var(--grey);border-color:var(--grey);pointer-events:none}
+.next{border:1px dashed var(--grey);display:flex;flex-direction:column;justify-content:center;padding:32px;gap:8px;grid-column:span 2}
+.next strong{font-size:20px}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.how figure{background:var(--white);border:1px solid var(--line)}
+.how img{aspect-ratio:1;object-fit:cover;width:100%}
+.how figcaption{padding:18px 20px 22px}
+.how h3{font-size:18px;margin:6px 0 6px}
+.how p{font-size:15px;color:var(--grey)}
+
+/* platforms */
+.platforms{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--graphite)}
+.plat{padding:20px 16px 24px;border-right:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.plat:last-child{border-right:0}
+.plat:hover{background:var(--white)}
+.plat b{font-size:20px;letter-spacing:-.01em}
+.plat span.what{font-size:14px;color:var(--grey);flex:1}
+.status{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.status.live::before{content:"";display:inline-block;width:7px;height:7px;background:var(--graphite);margin-right:6px;vertical-align:1px}
+.status.soon{color:var(--grey)}
+
+/* licence */
+.lic{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--graphite)}
+.lic div{padding:24px;border-right:1px solid var(--line)}
+.lic div:last-child{border-right:0}
+.lic h3{font-size:18px;margin:8px 0}
+.lic p{font-size:15px;color:var(--grey)}
+.note{margin-top:16px;font-size:14px;color:var(--grey)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about p{font-size:19px;margin-bottom:16px}
+.about p.small{font-size:15px;color:var(--grey)}
+
+/* footer */
+footer{background:var(--graphite);color:var(--white);padding:56px 0 40px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer .logo{color:var(--white);font-size:28px}
+footer .logo .dot::after{background:var(--chartreuse)}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
+footer a{text-decoration:none;opacity:.85}
+footer a:hover{opacity:1;text-decoration:underline}
+footer .mono{color:rgba(250,249,245,.55);margin-bottom:12px;display:block}
+footer .legal{margin-top:48px;font-size:12px;color:rgba(250,249,245,.5);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+
+@media (max-width:900px){
+  nav{display:none}
+  .sec-head{grid-template-columns:1fr;gap:8px}
+  .models{grid-template-columns:1fr}
+  .next{grid-column:auto}
+  .how{grid-template-columns:1fr}
+  .platforms{grid-template-columns:1fr 1fr}
+  .plat{border-bottom:1px solid var(--line);min-height:0}
+  .lic{grid-template-columns:1fr}
+  .lic div{border-right:0;border-bottom:1px solid var(--line)}
+  .about{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .hero-img{aspect-ratio:4/3}
+  .hero-row{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  section{padding:56px 0}
+  .platforms{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Tiny 12<span class="dot">.</span></a>
+    <nav>
+      <a href="#models">Models</a>
+      <a href="#how">How it works</a>
+      <a href="#get">Get the files</a>
+      <a href="#licence">Licence</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="mono">Design studio · 3D-printable miniatures</div>
+      <div class="hero-row">
+        <div>
+          <h1 style="margin-top:14px">Real furniture, made tiny.</h1>
+          <p class="lede">Dollhouse furniture redrawn from real designs for your 3D printer. Same lines, far fewer centimeters.</p>
+          <div class="scales"><span class="chip">1:12</span><span class="chip">1:24</span><span class="chip">1:48</span><span class="chip">3MF · Bambu Lab profiles</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hero-img"><img src="img/hero.jpg" alt="Bentwood bistro chair in 1:12, printed and assembled next to its KitCard"></div>
+      <div class="caption"><span class="mono">No. 01 — Bentwood bistro chair, 1:12 KitCard</span><span class="mono">Free</span></div>
+    </div>
+  </div>
+
+  <section id="models">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="mono">01 / Models</div>
+        <h2>One new piece every week.</h2>
+      </div>
+      <div class="models">
+        <article class="card">
+          <img src="img/bistro-chair-kitcard.jpg" alt="Bistro chair KitCard and assembled chair">
+          <div class="body">
+            <span class="tag free">Free · personal use</span>
+            <h3>Bistro chair — KitCard</h3>
+            <div class="spec"><span class="mono">1:12</span><span class="mono">One-piece card</span><span class="mono">No glue</span></div>
+            <p>The whole chair prints flat on one card. Snap the parts off by hand and click them together.</p>
+            <div class="get">
+              <a class="btn soon" href="#" aria-disabled="true">Patreon</a>
+              <a class="btn" href="https://thangs.com/designer/Tiny%2012">Thangs</a>
+              <a class="btn soon" href="#" aria-disabled="true">MakerWorld</a>
+              <a class="btn soon" href="#" aria-disabled="true">Cults 3D</a>
+              <a class="btn soon" href="#" aria-disabled="true">Printables</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="img/bistro-chair-three-scales.jpg" alt="Bistro chair in three scales">
+          <div class="body">
+            <span class="tag free">Free · personal use</span>
+            <h3>Bistro chair — three scales</h3>
+            <div class="spec"><span class="mono">1:12 · 1:24 · 1:48</span><span class="mono">Parts, one per color</span></div>
+            <p>The full model in separate parts, with a Bambu Lab print profile for each scale.</p>
+            <div class="get">
+              <a class="btn soon" href="#" aria-disabled="true">Patreon</a>
+              <a class="btn" href="https://thangs.com/designer/Tiny%2012">Thangs</a>
+              <a class="btn soon" href="#" aria-disabled="true">MakerWorld</a>
+              <a class="btn soon" href="#" aria-disabled="true">Cults 3D</a>
+              <a class="btn soon" href="#" aria-disabled="true">Printables</a>
+            </div>
+          </div>
+        </article>
+        <div class="next"><span class="mono">No. 02 — coming soon</span><strong>Ladder-back chair</strong><span style="color:var(--grey);font-size:15px">Follow on Instagram or join the free tier on Patreon to get it first.</span></div>
+            </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="mono">02 / How it works</div>
+        <h2>Print it, snap it, build it.</h2>
+      </div>
+      <div class="how">
+        <figure><img src="img/snap.jpg" alt="Parts snapped off a KitCard"><figcaption><span class="mono">KitCard</span><h3>One card, one print</h3><p>Every part sits in a frame, like a model kit. Twist it off by hand, no tools.</p></figcaption></figure>
+        <figure><img src="img/s12.jpg" alt="Bistro chair assembled in 1:12"><figcaption><span class="mono">Full model</span><h3>Parts by color</h3><p>Separate parts, one per filament color, that fit without glue in 1:12.</p></figcaption></figure>
+        <figure><img src="img/clip.jpg" alt="Chair next to a paper clip for scale"><figcaption><span class="mono">Tested</span><h3>Printed before it's posted</h3><p>Every fit is test-printed on a Bambu Lab printer before the files go out.</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="get">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="mono">03 / Get the files</div>
+        <h2>Same files, wherever you print.</h2>
+      </div>
+      <div class="platforms">
+        <a class="plat" href="#"><b>Patreon</b><span class="what">Free tier for every model. Paid tier adds the commercial licence.</span><span class="status live">Home base</span></a>
+        <a class="plat" href="https://thangs.com/designer/Tiny%2012"><b>Thangs</b><span class="what">All models, free downloads.</span><span class="status live">Live</span></a>
+        <a class="plat" href="#"><b>MakerWorld</b><span class="what">With Bambu Lab print profiles.</span><span class="status soon">Soon</span></a>
+        <a class="plat" href="#"><b>Cults 3D</b><span class="what">All models.</span><span class="status soon">Soon</span></a>
+        <a class="plat" href="#"><b>Printables</b><span class="what">All models.</span><span class="status soon">Soon</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="licence">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="mono">04 / Licence</div>
+        <h2>Print for yourself. Sell with a membership.</h2>
+      </div>
+      <div class="lic">
+        <div><span class="mono">Free model</span><h3>Personal use</h3><p>Print it for yourself, your dollhouse or a gift.</p></div>
+        <div><span class="mono">Patreon paid tier</span><h3>Commercial use</h3><p>Sell your prints while your membership is active.</p></div>
+        <div><span class="mono">Paid model</span><h3>Commercial use</h3><p>Included with the purchase.</p></div>
+      </div>
+      <p class="note">The files themselves may never be shared or resold.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="mono" style="margin-bottom:16px">05 / About</div>
+        <p>Tiny 12 is a small design studio making 3D-printable dollhouse furniture after real designs, in 1:12, 1:24 and 1:48.</p>
+        <p class="small">Each piece is redrawn from a real one for the printer: parts that print flat without supports, fits that hold without glue, and a scale that still reads as the original.</p>
+      </div>
+      <img src="img/cards.jpg" alt="KitCard with and without text">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="#">Tiny 12<span class="dot">.</span></a><p style="margin-top:12px;font-size:14px;opacity:.7;max-width:34ch">3D-printable dollhouse furniture after real designs.</p></div>
+      <div><span class="mono">Files</span><ul><li><a href="#">Patreon</a></li><li><a href="https://thangs.com/designer/Tiny%2012">Thangs</a></li><li><a href="#">MakerWorld</a></li><li><a href="#">Cults 3D</a></li><li><a href="#">Printables</a></li></ul></div>
+      <div><span class="mono">Follow</span><ul><li><a href="https://www.instagram.com/tiny.twelve/">Instagram</a></li><li><a href="https://www.pinterest.com/tinytwelve/">Pinterest</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Tiny 12</span><span>Renders, not photos.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
